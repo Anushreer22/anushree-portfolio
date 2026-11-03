@@ -11,22 +11,46 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+
   return (
-    <header className="nav-wrap">
-      <nav className="nav shell" aria-label="Main navigation">
-        <a className="brand" href="#home" aria-label="Anushree home">
-          <span className="brand-mark">A<span>.</span></span>
-          <span className="brand-name">ANUSHREE R<span className="brand-sub"> / DEVELOPER</span></span>
+    <header className="header" id="header">
+      <div className="header__inner shell">
+        <a className="header__brand" href="#top" aria-label="Anushree home">
+          <span className="brand-mark">A<span className="text-lime">.</span></span>
+          <span className="brand-name">ANUSHREE R<span className="brand-sub"> // DEV</span></span>
         </a>
-        <div className="nav-links">
-          {links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+
+        <nav className="header__nav" aria-label="Main navigation">
+          {links.map(([label, href]) => (
+            <a key={label} href={href}>{label}</a>
+          ))}
+        </nav>
+
+        <div className="header__actions">
+          <a className="pill pill--lime" href="#contact">
+            LET'S TALK <ArrowUpRight size={15} />
+          </a>
+          <button
+            className="menu-toggle"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-        <a className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={15} /></a>
-        <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
-          {open ? <X size={21} /> : <Menu size={21} />}
-        </button>
-      </nav>
-      {open && <div className="mobile-menu">{links.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}<a href="#contact" onClick={() => setOpen(false)}>Let's talk ↗</a></div>}
+      </div>
+
+      {open && (
+        <div className="mobile-menu">
+          {links.map(([label, href]) => (
+            <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>
+          ))}
+          <a className="pill pill--lime" href="#contact" onClick={() => setOpen(false)}>
+            LET'S TALK ↗
+          </a>
+        </div>
+      )}
     </header>
   )
 }

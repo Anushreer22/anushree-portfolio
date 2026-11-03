@@ -47,7 +47,6 @@ export default function ContactForm() {
     e.preventDefault();
     setServerError(null);
 
-    // Client-side validation check
     const errors = validateClientSide();
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
@@ -90,24 +89,24 @@ export default function ContactForm() {
     return (
       <div className="contact-panel form-panel-success" role="status" aria-live="polite">
         <div className="panel-top">
-          <span className="panel-live"><span /> MESSAGE TRANSMITTED</span>
-          <CheckCircle2 size={19} className="text-emerald-400" />
+          <span className="panel-live"><span /> TRANSMISSION DELIVERED</span>
+          <CheckCircle2 size={19} className="text-lime" />
         </div>
         <div className="success-icon-box">
           <Sparkles size={32} />
         </div>
-        <h3>Thank you!</h3>
+        <h3>MESSAGE RECEIVED</h3>
         <p className="success-copy">
-          Your message has been received. I review every note personally and will get back to you shortly.
+          Thank you! I review incoming notes directly and will follow up shortly.
         </p>
         <button
           type="button"
-          className="button button-quiet panel-button"
+          className="pill pill--ghost"
           onClick={handleReset}
         >
-          Send another message
+          SEND ANOTHER NOTE
         </button>
-        <span className="panel-coordinate">STATUS: DELIVERED</span>
+        <span className="panel-coordinate">STATUS // 200 OK</span>
       </div>
     );
   }
@@ -115,12 +114,12 @@ export default function ContactForm() {
   return (
     <div className="contact-panel">
       <div className="panel-top">
-        <span className="panel-live"><span /> AVAILABLE FOR OPPORTUNITIES</span>
-        <Send size={18} />
+        <span className="panel-live"><span /> AVAILABLE FOR WORK</span>
+        <Send size={18} className="text-lime" />
       </div>
 
       <div className="panel-header-copy">
-        <h3>Send a message</h3>
+        <h3>INITIATE CONTACT</h3>
         <p>Have an interesting project, question, or opportunity? Drop a note below.</p>
       </div>
 
@@ -147,7 +146,7 @@ export default function ContactForm() {
         <div className="form-row">
           <div className="form-group">
             <label htmlFor="contact-name">
-              Name <span className="req">*</span>
+              NAME <span className="req">*</span>
             </label>
             <input
               id="contact-name"
@@ -155,7 +154,7 @@ export default function ContactForm() {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Your name"
+              placeholder="e.g. Maya Lin"
               disabled={status === 'submitting'}
               className={fieldErrors.name ? 'input-error' : ''}
               required
@@ -165,7 +164,7 @@ export default function ContactForm() {
 
           <div className="form-group">
             <label htmlFor="contact-email">
-              Email <span className="req">*</span>
+              EMAIL <span className="req">*</span>
             </label>
             <input
               id="contact-email"
@@ -173,7 +172,7 @@ export default function ContactForm() {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="you@domain.com"
+              placeholder="maya@domain.com"
               disabled={status === 'submitting'}
               className={fieldErrors.email ? 'input-error' : ''}
               required
@@ -184,7 +183,7 @@ export default function ContactForm() {
 
         <div className="form-group">
           <label htmlFor="contact-subject">
-            Subject <span className="req">*</span>
+            SUBJECT <span className="req">*</span>
           </label>
           <input
             id="contact-subject"
@@ -192,7 +191,7 @@ export default function ContactForm() {
             name="subject"
             value={formData.subject}
             onChange={handleChange}
-            placeholder="e.g. Internship Inquiry / Full-Stack Project"
+            placeholder="e.g. Full-Stack / AI Internship Opportunity"
             disabled={status === 'submitting'}
             className={fieldErrors.subject ? 'input-error' : ''}
             required
@@ -202,7 +201,7 @@ export default function ContactForm() {
 
         <div className="form-group">
           <label htmlFor="contact-message">
-            Message <span className="req">*</span>
+            MESSAGE <span className="req">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -210,7 +209,7 @@ export default function ContactForm() {
             rows="4"
             value={formData.message}
             onChange={handleChange}
-            placeholder="What's on your mind? Tell me about the role, project, or idea..."
+            placeholder="Tell me about the problem, vision, or role..."
             disabled={status === 'submitting'}
             className={fieldErrors.message ? 'input-error' : ''}
             required
@@ -220,25 +219,24 @@ export default function ContactForm() {
 
         <button
           type="submit"
-          className="button button-primary form-submit-btn"
+          className="pill pill--lime pill--big form-submit-btn"
           disabled={status === 'submitting'}
         >
           {status === 'submitting' ? (
             <>
               <Loader2 size={16} className="animate-spin" />
-              <span>Sending message...</span>
+              <span>TRANSMITTING...</span>
             </>
           ) : (
             <>
-              <span>Send message</span>
+              <span>DISPATCH MESSAGE</span>
               <Send size={15} />
             </>
           )}
         </button>
       </form>
 
-      <span className="panel-coordinate">12.9716° N / 77.5946° E</span>
+      <span className="panel-coordinate">12.9716° N // 77.5946° E</span>
     </div>
   );
 }
-
