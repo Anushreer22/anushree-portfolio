@@ -87,51 +87,63 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="contact-panel form-panel-success" role="status" aria-live="polite">
-        <div className="panel-top">
-          <span className="panel-live"><span /> TRANSMISSION DELIVERED</span>
-          <CheckCircle2 size={19} className="text-lime" />
+      <div
+        className="rounded-xl border border-[#16A078]/40 bg-[#111923] p-6 sm:p-8 text-center space-y-4"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="flex items-center justify-between text-xs font-mono text-[#A6B6B0]">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#5CE0AD]" />
+            TRANSMISSION DELIVERED
+          </span>
+          <CheckCircle2 size={16} className="text-[#5CE0AD]" />
         </div>
-        <div className="success-icon-box">
-          <Sparkles size={32} />
+        <div className="mx-auto h-14 w-14 rounded-full bg-[#16A078]/15 border border-[#16A078]/40 flex items-center justify-center text-[#5CE0AD]">
+          <Sparkles size={24} />
         </div>
-        <h3>MESSAGE RECEIVED</h3>
-        <p className="success-copy">
-          Thank you! I review incoming notes directly and will follow up shortly.
+        <h3 className="font-heading text-xl font-semibold text-[#F2F5F4]">Message Received</h3>
+        <p className="text-sm text-[#A6B6B0] max-w-sm mx-auto">
+          Thank you for reaching out. I review incoming messages personally and will respond shortly.
         </p>
         <button
           type="button"
-          className="pill pill--ghost"
           onClick={handleReset}
+          className="inline-flex items-center justify-center px-4 py-2 rounded-lg border border-[#26332F] hover:border-[#16A078] text-xs font-mono text-[#F2F5F4] transition-colors"
         >
-          SEND ANOTHER NOTE
+          Send another message
         </button>
-        <span className="panel-coordinate">STATUS // 200 OK</span>
       </div>
     );
   }
 
   return (
-    <div className="contact-panel">
-      <div className="panel-top">
-        <span className="panel-live"><span /> AVAILABLE FOR WORK</span>
-        <Send size={18} className="text-lime" />
+    <div className="rounded-xl border border-[#26332F] bg-[#111923]/90 p-5 sm:p-6">
+      <div className="flex items-center justify-between mb-4">
+        <span className="inline-flex items-center gap-2 font-mono text-[11px] text-[#A6B6B0] tracking-wider">
+          <span className="h-2 w-2 rounded-full bg-[#5CE0AD]" />
+          DIRECT DISPATCH
+        </span>
+        <Send size={15} className="text-[#5CE0AD]" />
       </div>
 
-      <div className="panel-header-copy">
-        <h3>INITIATE CONTACT</h3>
-        <p>Have an interesting project, question, or opportunity? Drop a note below.</p>
-      </div>
+      <h3 className="font-heading text-lg font-semibold text-[#F2F5F4] mb-1">Send a message</h3>
+      <p className="text-xs text-[#A6B6B0] mb-5">
+        Have an internship opportunity, engineering question, or collaboration in mind?
+      </p>
 
       {serverError && (
-        <div className="form-alert form-alert-error" role="alert">
-          <AlertCircle size={16} />
+        <div
+          className="flex items-center gap-2.5 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-200 text-xs mb-4"
+          role="alert"
+        >
+          <AlertCircle size={15} className="shrink-0" />
           <span>{serverError}</span>
         </div>
       )}
 
-      <form className="portfolio-contact-form" onSubmit={handleSubmit} noValidate>
-        {/* Honeypot field (hidden from genuine users, catches bots) */}
+      <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+        {/* Honeypot field */}
         <input
           type="text"
           name="_gotcha"
@@ -143,10 +155,10 @@ export default function ContactForm() {
           aria-hidden="true"
         />
 
-        <div className="form-row">
-          <div className="form-group">
-            <label htmlFor="contact-name">
-              NAME <span className="req">*</span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label htmlFor="contact-name" className="block font-mono text-[11px] text-[#A6B6B0] mb-1.5">
+              NAME <span className="text-[#5CE0AD]">*</span>
             </label>
             <input
               id="contact-name"
@@ -154,17 +166,23 @@ export default function ContactForm() {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="e.g. Maya Lin"
+              placeholder="Your name"
               disabled={status === 'submitting'}
-              className={fieldErrors.name ? 'input-error' : ''}
+              className={`w-full rounded-lg bg-[#090D12] border px-3.5 py-2.5 text-sm text-[#F2F5F4] placeholder-[#6E7E78] outline-none transition-colors ${
+                fieldErrors.name
+                  ? 'border-rose-400'
+                  : 'border-[#26332F] focus:border-[#16A078]'
+              }`}
               required
             />
-            {fieldErrors.name && <span className="field-error-msg">{fieldErrors.name}</span>}
+            {fieldErrors.name && (
+              <p className="mt-1 font-mono text-[11px] text-rose-400">{fieldErrors.name}</p>
+            )}
           </div>
 
-          <div className="form-group">
-            <label htmlFor="contact-email">
-              EMAIL <span className="req">*</span>
+          <div>
+            <label htmlFor="contact-email" className="block font-mono text-[11px] text-[#A6B6B0] mb-1.5">
+              EMAIL <span className="text-[#5CE0AD]">*</span>
             </label>
             <input
               id="contact-email"
@@ -172,18 +190,24 @@ export default function ContactForm() {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="maya@domain.com"
+              placeholder="you@company.com"
               disabled={status === 'submitting'}
-              className={fieldErrors.email ? 'input-error' : ''}
+              className={`w-full rounded-lg bg-[#090D12] border px-3.5 py-2.5 text-sm text-[#F2F5F4] placeholder-[#6E7E78] outline-none transition-colors ${
+                fieldErrors.email
+                  ? 'border-rose-400'
+                  : 'border-[#26332F] focus:border-[#16A078]'
+              }`}
               required
             />
-            {fieldErrors.email && <span className="field-error-msg">{fieldErrors.email}</span>}
+            {fieldErrors.email && (
+              <p className="mt-1 font-mono text-[11px] text-rose-400">{fieldErrors.email}</p>
+            )}
           </div>
         </div>
 
-        <div className="form-group">
-          <label htmlFor="contact-subject">
-            SUBJECT <span className="req">*</span>
+        <div>
+          <label htmlFor="contact-subject" className="block font-mono text-[11px] text-[#A6B6B0] mb-1.5">
+            SUBJECT <span className="text-[#5CE0AD]">*</span>
           </label>
           <input
             id="contact-subject"
@@ -191,17 +215,23 @@ export default function ContactForm() {
             name="subject"
             value={formData.subject}
             onChange={handleChange}
-            placeholder="e.g. Full-Stack / AI Internship Opportunity"
+            placeholder="e.g. AI/ML or SDE Internship Opportunity"
             disabled={status === 'submitting'}
-            className={fieldErrors.subject ? 'input-error' : ''}
+            className={`w-full rounded-lg bg-[#090D12] border px-3.5 py-2.5 text-sm text-[#F2F5F4] placeholder-[#6E7E78] outline-none transition-colors ${
+              fieldErrors.subject
+                ? 'border-rose-400'
+                : 'border-[#26332F] focus:border-[#16A078]'
+            }`}
             required
           />
-          {fieldErrors.subject && <span className="field-error-msg">{fieldErrors.subject}</span>}
+          {fieldErrors.subject && (
+            <p className="mt-1 font-mono text-[11px] text-rose-400">{fieldErrors.subject}</p>
+          )}
         </div>
 
-        <div className="form-group">
-          <label htmlFor="contact-message">
-            MESSAGE <span className="req">*</span>
+        <div>
+          <label htmlFor="contact-message" className="block font-mono text-[11px] text-[#A6B6B0] mb-1.5">
+            MESSAGE <span className="text-[#5CE0AD]">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -209,34 +239,38 @@ export default function ContactForm() {
             rows="4"
             value={formData.message}
             onChange={handleChange}
-            placeholder="Tell me about the problem, vision, or role..."
+            placeholder="Tell me about the role, project, or problem..."
             disabled={status === 'submitting'}
-            className={fieldErrors.message ? 'input-error' : ''}
+            className={`w-full rounded-lg bg-[#090D12] border px-3.5 py-2.5 text-sm text-[#F2F5F4] placeholder-[#6E7E78] outline-none transition-colors resize-y ${
+              fieldErrors.message
+                ? 'border-rose-400'
+                : 'border-[#26332F] focus:border-[#16A078]'
+            }`}
             required
           />
-          {fieldErrors.message && <span className="field-error-msg">{fieldErrors.message}</span>}
+          {fieldErrors.message && (
+            <p className="mt-1 font-mono text-[11px] text-rose-400">{fieldErrors.message}</p>
+          )}
         </div>
 
         <button
           type="submit"
-          className="pill pill--lime pill--big form-submit-btn"
           disabled={status === 'submitting'}
+          className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#16A078] hover:bg-[#1bb589] disabled:opacity-60 px-4 py-2.5 font-mono text-xs sm:text-sm font-semibold text-[#090D12] transition-colors"
         >
           {status === 'submitting' ? (
             <>
-              <Loader2 size={16} className="animate-spin" />
-              <span>TRANSMITTING...</span>
+              <Loader2 size={15} className="animate-spin" />
+              <span>Sending message...</span>
             </>
           ) : (
             <>
-              <span>DISPATCH MESSAGE</span>
-              <Send size={15} />
+              <span>Send Message</span>
+              <Send size={14} />
             </>
           )}
         </button>
       </form>
-
-      <span className="panel-coordinate">12.9716° N // 77.5946° E</span>
     </div>
   );
 }

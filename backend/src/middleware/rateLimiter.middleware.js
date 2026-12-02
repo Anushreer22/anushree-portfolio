@@ -40,3 +40,16 @@ export const authLimiter = rateLimit({
   skip: (req) => process.env.DISABLE_RATE_LIMIT === 'true',
 });
 
+// AI Assistant Rate Limiter
+export const assistantLimiter = rateLimit({
+  windowMs: env.RATE_LIMIT_WINDOW_MINUTES * 60 * 1000,
+  max: env.RATE_LIMIT_ASSISTANT_MAX,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: 'Too many AI assistant requests. Please wait a few minutes before asking again.',
+  },
+  skip: (req) => process.env.DISABLE_RATE_LIMIT === 'true',
+});
+

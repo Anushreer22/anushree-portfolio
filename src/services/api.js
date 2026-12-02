@@ -25,7 +25,11 @@ export async function sendContactMessage({ name, email, subject, message, _gotch
     const data = await res.json().catch(() => null);
 
     if (!res.ok) {
-      const errorMsg = data?.error || `Request failed with status ${res.status}`;
+      let errorMsg = data?.error || `Request failed with status ${res.status}`;
+      if (res.status === 404 && !data?.error) {
+        errorMsg =
+          'Contact API endpoint not found (404). Ensure the backend server is running and VITE_API_BASE_URL is set, or email anushreer695@gmail.com directly.';
+      }
       const error = new Error(errorMsg);
       error.status = res.status;
       error.details = data?.details || [];
